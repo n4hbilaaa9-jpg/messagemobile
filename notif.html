@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifikasi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        /* CSS yang sudah ada tetap di sini */
+        .tab-button { 
+            padding: 8px 15px; 
+            margin-right: 10px; 
+            border: none; 
+            border-radius: 20px; 
+            font-weight: bold; 
+            cursor: pointer;
+            background-color: #eee;
+        }
+        .tab-button.active { 
+            background-color: black; 
+            color: white;
+        }
+                
+        /* Gaya untuk Konten Menu */
+        /* Perhatian: Konten menu ini sepertinya tidak relevan untuk halaman Notifikasi */
+        /* Saya meninggalkannya karena sudah ada di kode Anda, tapi biasanya dihapus */
+        .menu-container { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 15px; 
+            padding: 20px; 
+        }
+        .menu-item { 
+            background-color: white; 
+            border-radius: 10px; 
+            padding: 10px; 
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            display: none; /* Sembunyikan semua item secara default */
+        }
+        .menu-item.active-category {
+             display: block; 
+        }
+
+        .menu-item img { 
+            width: 100px; 
+            height: 100px; 
+            border-radius: 50%; 
+            object-fit: cover; 
+            margin-bottom: 10px;
+        }
+        .price { 
+            font-weight: bold; 
+            margin-top: 5px; 
+            color: #333; 
+        }
+        .name { 
+            font-size: 0.9em; 
+            color: #555; 
+        }
+
+        /* Gaya untuk Counter */
+        .counter {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 10px;
+        }
+        .counter button {
+            background-color: white;
+            border: 1px solid #ccc;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2em;
+            line-height: 1;
+        }
+        .counter-input {
+            width: 30px;
+            text-align: center;
+            border: none;
+            font-weight: bold;
+        }
+
+        /* Tombol Pilih */
+        .btn-pilih {
+            margin-top: 10px;
+            padding: 5px 15px;
+            border: none;
+            border-radius: 5px;
+            background-color: #007bff; /* Biru terang */
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Navigasi Bawah (Diperbaiki) */
+        .nav-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            background-color: white;
+            box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+        }
+        
+        /* Mengatur agar tombol navigasi tidak memiliki border */
+        .nav-bar button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0; /* Hapus padding default tombol */
+        }
+        
+        .nav-bar a {
+            text-decoration: none; /* Hapus garis bawah pada link */
+            color: inherit;
+            display: block;
+            padding: 5px 10px; /* Area sentuh yang lebih besar */
+        }
+        
+        .nav-bar i {
+            font-size: 24px;
+            color: #555;
+        }
+        /* Style aktif untuk ikon notifikasi di halaman ini */
+        .nav-bar a[href="notif.html"] i {
+             color: black; /* Tandai notif sebagai tab aktif */
+        }
+        
+    </style>
+</head>
+<body>
+    
+    <div class="header">
+        <button class="tab-button active" data-category="semua" id="tab-semua">Semua</button>
+        <button class="tab-button" data-category="baru" id="tab-baru">Baru</button>
+    </div>
+
+
+    <div id="notifications-list">
+    </div>
+    
+    <div class="nav-bar">
+        <button>
+            <a href="dash.html"><i class="fas fa-home"></i></a>
+        </button>
+        <button>
+            <a href="struk.html"><i class="fas fa-shopping-cart" id="cart-icon"></i></a>
+        </button>
+        <button>
+            <a href="notif.html"><i class="fas fa-bell"></i></a>
+        </button>
+        <button>
+            <a href="profil.html"><i class="fas fa-user"></i></a>
+        </button>
+    </div>
+    
+    <script>
+        // ... (Logika JavaScript Anda tetap di sini) ...
+        
+        // --- 3. LOGIKA TAB (SEMUA / BARU) ---
+        const tabButtons = document.querySelectorAll('.tab-button');
+        // const menuItems = document.querySelectorAll('.menu-item'); // Ini tidak ada di HTML saat ini
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const category = button.dataset.category;
+
+                // 1. Update status tombol aktif
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                // 2. Filter item menu (jika ada)
+                // Karena Anda berada di halaman notifikasi, logika filter di sini mungkin perlu disesuaikan
+                // untuk memfilter konten notifikasi (misalnya, notif.html dari jawaban sebelumnya).
+                
+                // Menghilangkan logika menuItems karena tidak ada di body HTML saat ini
+                /*
+                menuItems.forEach(item => {
+                    item.classList.remove('active-category');
+                    if (item.dataset.category === category) {
+                        item.classList.add('active-category');
+                    }
+                });
+                */
+            });
+        });
+
+    </script>
+</body>
+</html>

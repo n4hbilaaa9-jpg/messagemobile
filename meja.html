@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pilih Meja</title>
+    <style>
+        /* CSS sederhana untuk meniru desain */
+        body {
+            font-family: sans-serif;
+            text-align: center;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 100vh;
+            margin: 0;
+            background-color: white;
+        }
+        h1 {
+            margin-top: 50px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .table-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            width: 80%;
+            max-width: 400px;
+            margin: 50px 0;
+        }
+        .table-btn {
+            width: 100%;
+            padding: 15px 0;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            background-color: #e0e0e0; /* Warna abu-abu default */
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .table-btn.selected {
+            background-color: black; /* Warna hitam saat dipilih */
+            color: white;
+        }
+        .select-button-container {
+            width: 100%;
+            max-width: 400px;
+            padding: 20px;
+        }
+        #pilihBtn {
+            width: 100%;
+            padding: 15px;
+            background-color: black;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        /* Style untuk pesan pop-up */
+        .popup-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 18px;
+            text-align: center;
+            z-index: 1000;
+            display: none; /* Sembunyikan secara default */
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Pilih Meja</h1>
+
+    <div class="table-grid" id="tableGrid">
+        </div>
+
+    <div class="select-button-container">
+        <button id="pilihBtn">Pilih</button>
+       
+    </div>
+
+    <div class="popup-message" id="popupMessage"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+    const tableGrid = document.getElementById('tableGrid');
+    const pilihBtn = document.getElementById('pilihBtn');
+    const popupMessage = document.getElementById('popupMessage');
+    let selectedTable = null;
+
+    // 1. Buat Tombol Meja (1 sampai 12)
+    for (let i = 1; i <= 12; i++) {
+        const button = document.createElement('button');
+        button.classList.add('table-btn');
+        button.textContent = i;
+        button.setAttribute('data-table', i);
+        tableGrid.appendChild(button);
+    }
+
+    // 2. Logika Pemilihan Meja
+    document.querySelectorAll('.table-btn').forEach(button => {
+        button.addEventListener('click', (e) => {
+            // Hapus kelas 'selected' dari tombol yang sebelumnya dipilih
+            document.querySelectorAll('.table-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            
+            // Tambahkan kelas 'selected' ke tombol yang baru diklik
+            e.target.classList.add('selected');
+            
+            // Simpan nomor meja yang dipilih
+            selectedTable = e.target.dataset.table;
+        });
+    });
+
+    // 3. Logika Tombol 'Pilih'
+    pilihBtn.addEventListener('click', () => {
+        if (selectedTable) {
+            // SIMULASI PENYIMPANAN KE DATABASE (menggunakan localStorage)
+            // Ini adalah bagian yang memenuhi permintaan "otomatis terlihat didatabase"
+            localStorage.setItem('nomorMejaTerpilih', selectedTable);
+
+            console.log(`Nomor Meja ${selectedTable} berhasil disimpan.`);
+            
+            // Tampilkan pesan pop-up
+            showPopup("Terimakasih, mohon tunggu sebentar ya, pesanan sedang kami proses");
+            
+            // Opsional: Setelah beberapa detik, bisa diarahkan ke halaman lain
+            // setTimeout(() => {
+            //     window.location.href = 'dash.html'; 
+            // }, 3000); 
+
+        } else {
+            alert("Mohon pilih salah satu nomor meja terlebih dahulu.");
+        }
+    });
+
+    // 4. Fungsi untuk Menampilkan Pop-up
+    function showPopup(message) {
+        popupMessage.textContent = message;
+        popupMessage.style.display = 'block';
+        
+        // Mulai animasi fade-in
+        setTimeout(() => {
+            popupMessage.style.opacity = 1;
+        }, 10); // sedikit jeda
+
+        // Sembunyikan pop-up setelah 3 detik
+        setTimeout(() => {
+            popupMessage.style.opacity = 0;
+            // Setelah fade-out selesai, sembunyikan sepenuhnya
+            setTimeout(() => {
+                popupMessage.style.display = 'none';
+            }, 500); 
+        }, 3000);
+    }
+});
+    </script>
+</body>
+</html>

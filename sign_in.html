@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Masuk Akun</title>
+    <style>
+        /* Reset margin dan padding */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body, html {
+            height: 100%;
+            background-color: #e0d6cc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+        }
+
+        .container {
+            background: linear-gradient(to bottom, #d6b886, #a38362);
+            border-radius: 25px;
+            padding: 30px 25px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #1a1a1a;
+            margin-bottom: 5px;
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+        }
+
+        .subtitle a {
+            color: #000;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #1a1a1a;
+            font-weight: 600;
+        }
+
+        input[type="email"], input[type="password"] {
+            width: 100%;
+            padding: 10px 12px;
+            border: none;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            background-color: #d6c6a4;
+            font-size: 1rem;
+            color: #3a3a3a;
+            outline: none;
+            box-shadow: inset 1px 1px 5px rgba(0,0,0,0.1);
+            transition: background-color 0.3s;
+        }
+
+        input[type="email"]:focus, input[type="password"]:focus {
+            background-color: #cfc2a0;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px 0;
+            border: none;
+            background-color: #e6e6e6;
+            color: #6d4c31;
+            font-weight: 600;
+            font-size: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #d1c6b0;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .container {
+                padding: 25px 20px;
+                max-width: 100%;
+                border-radius: 20px;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .subtitle {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Masuk Akun</h2>
+        <p class="subtitle">
+            Belum punya akun? 
+            <a href="#" id="linkDaftar">Daftar</a>
+        </p>
+
+        <form id="signInForm" onsubmit="return false;">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="Email" required />
+
+            <label for="password">Kata Sandi</label>
+            <input type="password" id="password" placeholder="Kata Sandi" required />
+
+            <button type="submit" id="btnMasuk">Masuk</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('linkDaftar').addEventListener('click', function(e) {
+            e.preventDefault();
+            // Arahkan ke halaman sign_up.html saat "Daftar" diklik
+            window.location.href = "sign_up.html";
+        });
+
+        document.getElementById('btnMasuk').addEventListener('click', function() {
+            // Bisa ditambah validasi login jika perlu
+            // Arahkan ke halaman dash.html saat tombol Masuk diklik
+            window.location.href = "dash.html";
+        });
+    </script>
+
+</body>
+</html>

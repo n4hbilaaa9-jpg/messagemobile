@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profil</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        /* CSS Dasar & Reset */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f8f8;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        /* Header Profil (Tombol Kembali & Judul) */
+        .profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .back-button {
+            font-size: 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin-right: 15px;
+            color: black;
+            font-weight: 300;
+            padding: 0;
+        }
+        .header-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        /* Field Profil */
+        .profile-field {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .profile-field:last-of-type {
+            border-bottom: none;
+            margin-bottom: 30px;
+        }
+
+        .profile-field label {
+            font-size: 15px;
+            color: #333;
+            width: 30%;
+        }
+
+        .profile-field input {
+            border: none;
+            text-align: left;
+            font-size: 15px;
+            flex-grow: 1;
+            padding: 5px;
+            outline: none;
+            background-color: transparent; 
+            cursor: default;
+        }
+        
+        /* Gaya untuk mode edit */
+        .profile-field input:not([readonly]) {
+            cursor: text;
+            background-color: #f0f0f0;
+            border-radius: 4px;
+        }
+
+        /* Tombol Simpan */
+        .save-button {
+            width: 100px;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            background-color: #a8a0f0; 
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            float: right;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+
+        .save-button:disabled {
+            background-color: #dcdcdc;
+            cursor: not-allowed;
+        }
+
+        /* Navbar Bawah */
+        .navbar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            background-color: white;
+            box-shadow: 0 -1px 3px rgba(0,0,0,0.05);
+        }
+        .nav-item {
+            text-decoration: none;
+            color: #999;
+            padding: 5px 15px;
+            font-size: 24px; /* Ukuran ikon */
+        }
+        .nav-item.active-nav {
+            color: black;
+        }
+        /* Gaya untuk Konten Menu */
+        /* Perhatian: Konten menu ini sepertinya tidak relevan untuk halaman Notifikasi */
+        /* Saya meninggalkannya karena sudah ada di kode Anda, tapi biasanya dihapus */
+        .menu-container { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 15px; 
+            padding: 20px; 
+        }
+        .menu-item { 
+            background-color: white; 
+            border-radius: 10px; 
+            padding: 10px; 
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            display: none; /* Sembunyikan semua item secara default */
+        }
+        .menu-item.active-category {
+             display: block; 
+        }
+
+        .menu-item img { 
+            width: 100px; 
+            height: 100px; 
+            border-radius: 50%; 
+            object-fit: cover; 
+            margin-bottom: 10px;
+        }
+        .price { 
+            font-weight: bold; 
+            margin-top: 5px; 
+            color: #333; 
+        }
+        .name { 
+            font-size: 0.9em; 
+            color: #555; 
+        }
+
+        /* Gaya untuk Counter */
+        .counter {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 10px;
+        }
+        .counter button {
+            background-color: white;
+            border: 1px solid #ccc;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2em;
+            line-height: 1;
+        }
+        .counter-input {
+            width: 30px;
+            text-align: center;
+            border: none;
+            font-weight: bold;
+        }
+
+        /* Tombol Pilih */
+        .btn-pilih {
+            margin-top: 10px;
+            padding: 5px 15px;
+            border: none;
+            border-radius: 5px;
+            background-color: #007bff; /* Biru terang */
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Navigasi Bawah (Diperbaiki) */
+        .nav-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            background-color: white;
+            box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+        }
+        
+        /* Mengatur agar tombol navigasi tidak memiliki border */
+        .nav-bar button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0; /* Hapus padding default tombol */
+        }
+        
+        .nav-bar a {
+            text-decoration: none; /* Hapus garis bawah pada link */
+            color: inherit;
+            display: block;
+            padding: 5px 10px; /* Area sentuh yang lebih besar */
+        }
+        
+        .nav-bar i {
+            font-size: 24px;
+            color: #555;
+        }
+        /* Style aktif untuk ikon notifikasi di halaman ini */
+        .nav-bar a[href="notif.html"] i {
+             color: black; /* Tandai notif sebagai tab aktif */
+        }
+        .kontainer {
+  /* PENTING: Menjadikan kontainer sebagai acuan posisi 'absolute' */
+  position: relative;
+  width: 24px; /* Contoh: Lebar kontainer */
+  height: 24px; /* Contoh: Tinggi kontainer */
+}  
+
+.gambar-saya {
+  /* PENTING: Memposisikan gambar secara bebas di dalam kontainer */
+  position: absolute;
+  
+  /* Posisikan di pojok kiri atas */
+  top: 0;
+  left: 50;
+  
+  /* Opsional: Atur ukuran gambar */
+  width: 24px;
+  height: 24px;
+  left: 1px;
+  top: 1px;
+}
+
+        
+    </style>
+</head>
+<body>        
+        <div class="profile-card">
+            <div class="profile-header">
+                <button><a href="dash.html"><div class="kontainer">
+  <img class="gambar-saya" src="icon.png" alt="Deskripsi Gambar">
+  </div>
+</a></button>
+                <span class="header-title">Profil</span>
+            </div>
+
+            <form id="profile-form">
+                <div class="profile-field">
+                    <label for="nama">Nama</label>
+                    <input type="text" id="nama" value="Nabila">
+                </div>
+
+                <div class="profile-field">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" value="n4hbilaaa9@gmail.com">
+                </div>
+
+                <div class="profile-field">
+                    <label for="nohp">No.Hp</label>
+                    <input type="tel" id="nohp" value="+62 822-3003-8752">
+                </div>                
+
+                <button type="submit" id="save-button" class="save-button" disabled>Simpan</button>
+            </form>
+        </div>
+    </div>
+    <div class="nav-bar">
+        <button>
+            <a href="dash.html"><i class="fas fa-home"></i></a>
+        </button>
+        <button>
+            <a href="struk.html"><i class="fas fa-shopping-cart" id="cart-icon"></i></a>
+        </button>
+        <button>
+            <a href="notif.html"><i class="fas fa-bell"></i></a>
+        </button>
+        <button>
+            <a href="profil.html"><i class="fas fa-user"></i></a>
+        </button>
+    </div>
+    <script>
+        const form = document.getElementById('profile-form');
+        const inputFields = form.querySelectorAll('input');
+        const saveButton = document.getElementById('save-button');
+
+        // Mengambil data awal saat dimuat (untuk perbandingan)
+        const initialData = {
+            nama: inputFields[0].value,
+            email: inputFields[1].value,
+            nohp: inputFields[2].value
+        };
+
+        // Fungsi untuk memeriksa perubahan dan mengaktifkan tombol Simpan
+        function checkChanges() {
+            const changed = (
+                inputFields[0].value !== initialData.nama ||
+                inputFields[1].value !== initialData.email ||
+                inputFields[2].value !== initialData.nohp
+            );
+            saveButton.disabled = !changed;
+        }
+
+        // Validasi dasar
+        function validateForm() {
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (Array.from(inputFields).some(input => input.value.trim() === '')) {
+                alert('Semua field wajib diisi!');
+                return false;
+            }
+            if (!emailPattern.test(inputFields[1].value.trim())) {
+                alert('Format email tidak valid.');
+                return false;
+            }
+            return true;
+        }
+
+        // Handler Simpan
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            if (validateForm()) {
+                const newData = {
+                    nama: inputFields[0].value,
+                    email: inputFields[1].value,
+                    nohp: inputFields[2].value
+                };
+                
+                // --- SIMULASI PENYIMPANAN DATA ---
+                console.log('Data yang tersimpan:', newData);
+                alert('Profil berhasil diperbarui!');
+                
+                // Update data awal dan nonaktifkan tombol
+                initialData.nama = newData.nama;
+                initialData.email = newData.email;
+                initialData.nohp = newData.nohp;
+                saveButton.disabled = true;
+            }
+        });
+
+        // Event listener untuk memantau setiap input
+        inputFields.forEach(input => {
+            input.addEventListener('input', checkChanges);
+        });
+    </script>
+</body>
+</html>

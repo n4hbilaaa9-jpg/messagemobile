@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Struk Pesanan</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    button {
+      margin-left: 10px;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+
+    .danger {
+      background: #d9534f;
+      color: white;
+      border: none;
+    }
+
+    .secondary {
+      background: #f0ad4e;
+      color: white;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Struk Pesanan Anda</h1>
+
+<div id="orderSummary"></div>
+<hr>
+
+<p>Total Harga: <strong><span id="totalPrice"></span></strong></p>
+
+<button class="danger" id="cancelOrder">Batalkan Semua Pesanan</button>
+<br><br>
+
+<a href="dash.html">Pesan Lagi</a> |
+<a href="meja.html">Pesan Sekarang</a>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const summaryElement = document.getElementById('orderSummary');
+    const totalPriceElement = document.getElementById('totalPrice');
+    const cancelOrderBtn = document.getElementById('cancelOrder');
+
+    let order = JSON.parse(localStorage.getItem('currentOrder')) || [];
+
+    function renderOrder() {
+      let total = 0;
+
+      if (order.length === 0) {
+        summaryElement.innerHTML = '<p>Keranjang pesanan kosong.</p>';
+        totalPriceElement.textContent = 'Rp0';
+        return;
+      }
+
+      let html = '<ul>';
+      order.forEach((item, index) => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+
+        html += `
+          <li>
+            ${item.name} (${item.quantity}x) -
+            Rp${item.price.toLocaleString('id-ID')} =
+            <strong>Rp${itemTotal.toLocaleString('id-ID')}</strong>
+            <button class="secondary" onclick="removeItem(${index})">Hapus</button>
+          </li>
+        `;
+      });
+      html += '</ul>';
+
+      summaryElement.innerHTML = html;
+      totalPriceElement.textContent = `Rp${total.toLocaleString('id-ID')}`;
+      localStorage.setItem('currentOrder', JSON.stringify(order));
+    }
+
+    // Hapus satu item
+    window.removeItem = function(index) {
+      if (confirm('Hapus item ini dari pesanan?')) {
+        order.splice(index, 1);
+        renderOrder();
+      }
+    };
+
+    // Batalkan semua pesanan
+    cancelOrderBtn.addEventListener('click', () => {
+      if (confirm('Yakin ingin membatalkan semua pesanan?')) {
+        order = [];
+        localStorage.removeItem('currentOrder');
+        renderOrder();
+      }
+    });
+
+    renderOrder();
+  });
+</script>
+
+</body>
+</html>
